@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core System Colors */
+    --color-background: #000000; /* black - technical sophistication */
+    --color-foreground: #FFFFFF; /* white - clear readability */
+    --color-border: rgba(255, 140, 0, 0.2); /* orange-500 with opacity */
+    --color-input: #1A1A1A; /* gray-900 - subtle layering */
+    --color-ring: #FF8C00; /* orange-500 - energetic brand confidence */
+    
+    /* Card & Surface Colors */
+    --color-card: #1A1A1A; /* gray-900 - subtle layering */
+    --color-card-foreground: #FFFFFF; /* white - clear readability */
+    --color-popover: #1A1A1A; /* gray-900 - subtle layering */
+    --color-popover-foreground: #FFFFFF; /* white - clear readability */
+    
+    /* Muted Colors */
+    --color-muted: #333333; /* gray-800 - supporting backgrounds */
+    --color-muted-foreground: #CCCCCC; /* gray-300 - supporting information */
+    
+    /* Brand Colors */
+    --color-primary: #FF8C00; /* orange-500 - energetic brand confidence */
+    --color-primary-foreground: #FFFFFF; /* white - clear contrast */
+    --color-secondary: #FFB800; /* yellow-500 - warm accessibility */
+    --color-secondary-foreground: #000000; /* black - high contrast */
+    
+    /* Accent Colors */
+    --color-accent: #FFA500; /* orange-400 - gradient transitions */
+    --color-accent-foreground: #000000; /* black - readable contrast */
+    
+    /* Status Colors */
+    --color-destructive: #FF4444; /* red-500 - helpful correction */
+    --color-destructive-foreground: #FFFFFF; /* white - clear contrast */
+    --color-success: #00C851; /* green-500 - positive confirmation */
+    --color-success-foreground: #FFFFFF; /* white - clear contrast */
+    --color-warning: #FF8800; /* orange-600 - attention without alarm */
+    --color-warning-foreground: #FFFFFF; /* white - clear contrast */
+    --color-error: #FF4444; /* red-500 - form validation */
+    --color-error-foreground: #FFFFFF; /* white - clear contrast */
+    
+    /* Surface Variants */
+    --color-surface: #1A1A1A; /* gray-900 - card backgrounds */
+    --color-surface-foreground: #FFFFFF; /* white - surface text */
+    
+    /* Text Hierarchy */
+    --color-text-primary: #FFFFFF; /* white - primary content */
+    --color-text-secondary: #CCCCCC; /* gray-300 - metadata */
+    
+    /* Interactive States */
+    --color-hover: rgba(255, 140, 0, 0.1); /* orange-500 with low opacity */
+    --color-active: rgba(255, 140, 0, 0.2); /* orange-500 with medium opacity */
+    
+    /* Gradient Colors */
+    --color-gradient-start: #FFB800; /* yellow-500 - warm start */
+    --color-gradient-end: #FF8C00; /* orange-500 - energetic end */
+    
+    /* Shadow Colors */
+    --color-shadow-brand: rgba(255, 140, 0, 0.15); /* orange-500 with opacity */
+    --color-shadow-dark: rgba(0, 0, 0, 0.1); /* black with opacity */
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+
+  p {
+    font-family: 'Inter', serif;
+    line-height: 2.0;
+    font-weight: 500;
+  }
+  
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Brand Gradient Utilities */
+  .bg-brand-gradient {
+    background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+  }
+  
+  .text-brand-gradient {
+    background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Brand Shadow Utilities */
+  .shadow-brand {
+    box-shadow: 0 4px 20px var(--color-shadow-brand), 0 1px 3px var(--color-shadow-dark);
+  }
+  
+  .shadow-brand-lg {
+    box-shadow: 0 8px 32px var(--color-shadow-brand), 0 2px 6px var(--color-shadow-dark);
+  }
+  
+  /* Interactive States */
+  .hover-lift {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+  
+  /* 3D Transform Utilities */
+  .transform-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .rotate-3d-hover:hover {
+    transform: rotateX(15deg) rotateY(15deg);
+  }
+  
+  /* Animation Utilities */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .animate-pulse-brand {
+    animation: pulse-brand 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulse-brand {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  
+  /* Backdrop Blur Utilities */
+  .backdrop-blur-brand {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+@layer utilities {
+  /* Text Selection */
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--color-muted);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+  
+  /* Focus Styles */
+  .focus-brand:focus {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  
+  /* Brand Spacing Scale */
+  .space-brand-xs { @apply space-y-2; }
+  .space-brand-sm { @apply space-y-3; }
+  .space-brand-md { @apply space-y-4; }
+  .space-brand-lg { @apply space-y-6; }
+  .space-brand-xl { @apply space-y-8; }
+  .space-brand-2xl { @apply space-y-12; }
+}
